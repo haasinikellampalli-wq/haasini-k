@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haasini Kellampalli</title>
+<meta name="claude:search" content="A minimalist personal website. The home page has a portrait photo, a short intro and a short table of contents linking to research, writing, projects and LinkedIn. The projects page features a book you can flip through page by page, with a written description beside it. Navy type on a light blue ground with a brighter blue accent, in the style of a simple developer or academic homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<!--
+  HOW TO EDIT
+  - Your photo: put a file called me.jpg next to this file (any square-ish photo works).
+  - Text: search for the words you want to change and edit them in place.
+  - Research list: edit the <li> items under "RESEARCH PAGE".
+  - Damini pages: images live in the damini/ folder (p-01.jpg ... p-35.jpg).
+    If you change the number of pages, update PAGE_COUNT near the bottom.
+-->
+<style>
+/* Colours: light blue theme, always light (also in dark mode). */
+:root{color-scheme:light;--bg:#eaf4fd;--ink:#0b2a4a;--mute:#4f6f8f;--line:#c9def2;--accent:#1f6fd1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Lato",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Lato",system-ui,sans-serif;font-weight:700;line-height:1.2;margin:0}
+a{color:inherit;text-underline-offset:4px;text-decoration-color:var(--accent);text-decoration-thickness:1px}
+a:hover{color:var(--accent)}
+a:hover{text-decoration-color:var(--accent)}
+.wrap{max-width:680px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.view[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ TOP BAR ============ -->
+<style>
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:24px;padding-bottom:24px;font-size:15px}
+.top a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.top .home{font-weight:700;font-size:21px}
+.top .back{color:var(--mute);text-decoration:underline;text-decoration-color:var(--accent)}.top [hidden]{display:none}
+.top .back:hover{color:var(--ink)}
+</style>
+<div class="wrap top">
+  <a class="home" href="#home">Haasini Kellampalli</a>
+  <a class="back" id="back" href="#home" hidden>Home</a>
+</div>
+
+<main>
+
+<!-- ============ HOME PAGE ============ -->
+<style>
+.hero{padding-top:16px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:32px;align-items:start}
+.photo{width:210px;aspect-ratio:4/5;border-radius:0;background:var(--line);overflow:hidden;display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.hero h1{font-size:28px}
+.hero .role{font-size:17px;color:var(--mute);margin-top:4px}
+.bio{margin-top:0}
+.bio p{margin:0 0 14px}
+.toc{margin-top:4px}
+.toc ul{margin:0;padding-left:1.2em}
+.toc li{padding:3px 0}
+.toc a{text-decoration:underline;text-decoration-color:var(--accent)}
+.toc a:hover{color:var(--accent)}
+@media(max-width:560px){.hero{grid-template-columns:minmax(0,1fr)}.photo{order:-1;width:170px}}
+</style>
+<section class="view wrap" id="v-home">
+  <div class="hero">
+  <div class="bio">
+    <p>Hi! I'm Haasini, an undergrad at Stanford studying math and biology. I'm interested in how we govern emerging technologies, with a focus on biosecurity, AIxBio risks, and U.S.-China race dynamics. I've worked on bioattribution governance with <a href="https://www.aei.org/profile/anemone-franz/" target="_blank" rel="noopener">Dr.&nbsp;Anemone Franz</a> @ <a href="https://seri.stanford.edu/" target="_blank" rel="noopener">SERI</a>, the public health implications of China's gray-zone coercion tactics in the South China Sea @ the <a href="https://stanfordnenya.com/leadership" target="_blank" rel="noopener">Stanford Human Geopolitical Impact Research Lab</a>, and antimicrobial access initiatives @ <a href="https://www.armoramr.org/" target="_blank" rel="noopener">ARMoR</a>.</p>
+    <p>I debated competitively in high school as captain of the <a href="https://www.instagram.com/p/C9vPSnBz2rM/" target="_blank" rel="noopener">Indian national team</a> in 2023 and 2024, traveling to Serbia, Vietnam, and Thailand. I also care a lot about women's health—my friend <a href="https://www.linkedin.com/in/apal-jain-0b749a245/" target="_blank" rel="noopener">Apal</a> and I wrote <a href="#projects">a book for survivors of domestic abuse</a>, and I briefly worked on improving maternal care outcomes in rural India @ <a href="https://www.ansh.health/" target="_blank" rel="noopener">Ansh</a>.</p>
+    <p>You can reach me at haasinik [at] stanford [dot] edu.</p>
+  </div>
+    <div class="photo" id="photo">
+      <!-- Put your photo next to this file as me.jpg -->
+      <img src="me.jpg" alt="Photo of Haasini Kellampalli" onerror="this.remove();document.getElementById('photo').textContent='Add me.jpg'">
+    </div>
+  </div>
+
+
+
+  <nav class="toc" aria-label="Contents">
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="https://substack.com/@haasini3" target="_blank" rel="noopener">Writing</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="https://www.linkedin.com/in/haasini-kellampalli/" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </nav>
+</section>
+
+<!-- ============ RESEARCH PAGE ============ -->
+<style>
+.page-h{padding-top:48px;font-size:28px}
+.plain{list-style:none;margin:16px 0 0;padding:0}
+.plain li{padding:18px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 16px}
+.plain li:last-child{border-bottom:1px solid var(--line)}
+.plain .what{flex:1 1 20em}
+.plain .when{color:var(--mute);font-size:15px}
+.plain .title{font-weight:700}
+.plain .where{display:block;color:var(--mute);font-size:15px;margin-top:4px;max-width:62ch}
+.note{color:var(--mute);font-size:13px;margin-top:12px}
+</style>
+<section class="view wrap" id="v-research" hidden>
+  <!-- Copy one <li>…</li> block per position. -->
+  <ul class="plain">
+    <li><span class="what"><span class="title">Bioattribution @ <a href="https://seri.stanford.edu/" target="_blank" rel="noopener">SERI</a> with <a href="https://www.aei.org/profile/anemone-franz/" target="_blank" rel="noopener">Dr.&nbsp;Anemone Franz</a></span><span class="where">Mapping out the federal bioattribution landscape and conceptualizing structures to improve the collection and analysis of biothreat intelligence data</span></span></li>
+    <li><span class="what"><span class="title">Chinese gray-zone coercion @ <a href="https://stanfordnenya.com/leadership" target="_blank" rel="noopener">Stanford Human Geopolitical Impact Research Lab</a> with <a href="https://www.drruthgibson.com/" target="_blank" rel="noopener">Dr.&nbsp;Ruth Gibson</a></span><span class="where">Analyzing the impact of China’s ‘gray-zone’ tactics in the South China Sea on the Philippines through forecasting crisis scenarios and interviewing on&#8209;the&#8209;ground activists</span></span></li>
+    <li><span class="what"><span class="title">Antimicrobial access initiatives @ <a href="https://www.armoramr.org/" target="_blank" rel="noopener">ARMoR</a></span><span class="where">Constructed a foreign policy model adding ‘access clauses’ to pull incentives for antibiotic R&amp;D and analyzed its cost-effectiveness</span></span></li>
+    <li><span class="what"><span class="title">Behavioral change @ <a href="https://www.ansh.health/" target="_blank" rel="noopener">Ansh</a></span><span class="where">Analyzed clinical, cultural, and system-level barriers to the implementation of ‘Kangaroo Mother Care’ in rural Indian hospitals, helping shape the pilot program</span></span></li>
+  </ul>
+</section>
+
+<!-- ============ PROJECTS PAGE ============ -->
+<style>
+.proj{margin-top:16px}
+.proj .with{color:var(--ink);margin-top:2px}
+.proj h2{font-size:22px;margin-top:4px}
+.proj .sub{color:var(--mute);margin-top:6px}
+.desc{margin-top:20px}
+.desc p{margin:0 0 14px}
+.book-wrap{max-width:980px;margin:40px auto 0;padding:0 20px}
+.book{position:relative;width:100%;aspect-ratio:1.404/1;perspective:2400px;transition:transform .6s ease}
+.book.closed{transform:translateX(-25%)}
+.book.ended{transform:translateX(25%)}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fff;overflow:hidden}
+.face img{width:100%;height:100%;object-fit:cover;display:block}
+.face.front{box-shadow:inset 14px 0 18px -14px rgba(0,0,0,.3),0 1px 3px rgba(0,0,0,.15)}
+.face.back{transform:rotateY(180deg);box-shadow:inset -14px 0 18px -14px rgba(0,0,0,.3),0 1px 3px rgba(0,0,0,.15)}
+.face.empty{background:none;box-shadow:none}
+.controls{position:relative;z-index:100;display:flex;justify-content:center;align-items:center;gap:16px;margin-top:20px}
+.controls button{font:inherit;font-size:15px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);cursor:pointer}
+.controls button:hover:not(:disabled){border-color:var(--ink)}
+.controls button:disabled{opacity:.35;cursor:default}
+#count{font-size:14px;color:var(--mute);min-width:10ch;text-align:center}
+.more{margin-top:64px;border-top:1px solid var(--line);padding-top:24px}
+.more h2{font-size:20px}
+.more .sub{color:var(--mute);margin:2px 0 0}
+.open{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px;text-decoration-thickness:1px;min-height:44px}
+.open:hover{color:var(--accent)}
+.open::after{content:" ↓";color:var(--accent)}
+.open[aria-expanded=true]::after{content:" ↑"}
+.paper{margin-top:20px;max-height:80vh;overflow-y:auto;border:1px solid var(--line);border-radius:6px;background:#fff;padding:12px;display:grid;gap:12px}
+.paper[hidden]{display:none}
+.paper img{width:100%;height:auto;display:block;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+</style>
+<section class="view" id="v-projects" hidden>
+  <div class="wrap">
+    <div class="proj">
+      <h2>Damini</h2>
+      <div class="with">with <a href="https://www.linkedin.com/in/apal-jain-0b749a245/" target="_blank" rel="noopener">Apal Jain</a></div>
+      <div class="sub">Stories of surviving domestic abuse and the fight against it</div>
+      <!-- Write your description of the book here. -->
+      <div class="desc">
+        <p>Societal stigmas silence women's stories of abuse, limiting survivors' ability to find community. We created Damini to challenge that, interviewing survivors and working with them to construct their stories. NGO partners helped us include support resources in the book and reach vulnerable communities.</p>
+        <p>We've distributed 1,600+ copies of Damini in 3 languages across 5 states in India.</p>
+      </div>
+    </div>
+  </div>
+  <div class="book-wrap">
+    <div class="book closed" id="book" role="region" aria-label="Damini, flip through the pages"></div>
+    <div class="controls">
+      <button id="prev">← Prev</button>
+      <span id="count" aria-live="polite"></span>
+      <button id="next">Next →</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <!-- Second project: click the title to open the paper.
+         Pages are images in paper/ (p-01.jpg ... p-11.jpg). Change PAPER_PAGES near the bottom if that changes. -->
+    <div class="more">
+      <h2><button class="open" id="paper-btn" aria-expanded="false" aria-controls="paper">Hysterectomies, Liberty, and Autonomy</button></h2>
+      <p class="sub">An exploration prompted by a visit back home</p>
+      <div class="paper" id="paper" hidden></div>
+    </div>
+  </div>
+</section>
+
+
+<div style="height:80px"></div>
+</main>
+
+
+<script>
+{
+/* ---- Book settings ---- */
+const PAGE_COUNT = 35;                 // number of images in damini/
+const pageSrc = i => `damini/p-${String(i).padStart(2, "0")}.jpg`;
+
+/* ---- Pages: #home (default), #research, #projects ---- */
+const views = ["home", "research", "projects"];
+const back = document.getElementById("back");
+const show = () => {
+  const h = location.hash.slice(1);
+  const v = views.includes(h) ? h : "home";
+  document.querySelectorAll(".view").forEach(s => s.hidden = s.id !== "v-" + v);
+  back.hidden = v === "home";
+  scrollTo(0, 0);
+};
+addEventListener("hashchange", show);
+show();
+
+/* ---- Paper viewer ---- */
+const PAPER_PAGES = 11;
+const paper = document.getElementById("paper"), pbtn = document.getElementById("paper-btn");
+pbtn.addEventListener("click", () => {
+  if (!paper.childElementCount)
+    paper.innerHTML = Array.from({length: PAPER_PAGES}, (_, i) =>
+      `<img src="paper/p-${String(i + 1).padStart(2, "0")}.jpg" alt="Hysterectomies, Liberty, and Autonomy, page ${i + 1}" loading="lazy">`).join("");
+  const open = paper.hidden;
+  paper.hidden = !open;
+  pbtn.setAttribute("aria-expanded", open);
+});
+
+/* ---- Flipbook ---- */
+const book = document.getElementById("book");
+const face = (n, side) => n > PAGE_COUNT
+  ? `<div class="face ${side} empty"></div>`
+  : `<div class="face ${side}"><img src="${pageSrc(n)}" alt="Damini, page ${n}" loading="lazy" decoding="async"></div>`;
+const leafCount = Math.ceil(PAGE_COUNT / 2);
+book.innerHTML = Array.from({length: leafCount}, (_, i) =>
+  `<div class="leaf">${face(2*i + 1, "front")}${face(2*i + 2, "back")}</div>`).join("");
+const leaves = [...book.querySelectorAll(".leaf")];
+const prev = document.getElementById("prev"), next = document.getElementById("next"), count = document.getElementById("count");
+let at = 0;
+// With an odd page count the last page (back cover) sits on the right, so stop there.
+const maxAt = PAGE_COUNT % 2 ? leafCount - 1 : leafCount;
+
+leaves.forEach((l, i) => l.style.zIndex = leafCount - i);
+const render = () => {
+  leaves.forEach((l, i) => {
+    const f = i < at;
+    l.classList.toggle("flipped", f);
+    clearTimeout(l._t);
+    l._t = setTimeout(() => l.style.zIndex = f ? i + 1 : leafCount - i, 400);
+  });
+  book.classList.toggle("closed", at === 0);
+  book.classList.toggle("ended", at === leafCount);
+  prev.disabled = at === 0;
+  next.disabled = at === maxAt;
+  const l = 2*at, r = 2*at + 1;
+  count.textContent = at === 0 ? "Cover" : at === leafCount ? "Back cover"
+    : r > PAGE_COUNT ? `Page ${l}` : `Pages ${l}–${r} of ${PAGE_COUNT}`;
+};
+const go = d => { at = Math.max(0, Math.min(maxAt, at + d)); render(); };
+prev.addEventListener("click", () => go(-1));
+next.addEventListener("click", () => go(1));
+book.addEventListener("click", e => {
+  const l = e.target.closest(".leaf");
+  if (l) go(l.classList.contains("flipped") ? -1 : 1);
+});
+addEventListener("keydown", e => {
+  if (location.hash !== "#projects") return;
+  if (e.key === "ArrowRight") go(1);
+  if (e.key === "ArrowLeft") go(-1);
+});
+render();
+}
+</script>
+</body>
+</html>
